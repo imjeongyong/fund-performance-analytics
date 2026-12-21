@@ -1,0 +1,10 @@
+# 비밀 값 (API 키, DB 접속 정보)
+.env
+
+# 파이썬 실행 부산물
+__pycache__/
+*pyc
+.pytest_cache/
+
+# 가상환경
+.venv/
