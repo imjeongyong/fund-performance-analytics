@@ -67,3 +67,49 @@ CREATE TABLE IF NOT EXISTS core.price_daily (
     price         numeric(20,4) NOT NULL,   -- ETF는 NAV, 지수는 종가
     PRIMARY KEY (instrument_id, base_date)
 );
+
+-- 종목 일간 수익률
+CREATE TABLE IF NOT EXISTS mart.instrument_return_daily (
+    instrument_id varchar(20)    NOT NULL,
+    base_date     date           NOT NULL,
+    prev_date     date           NOT NULL,   -- 직전 거래일
+    ret           numeric(20,12) NOT NULL,   -- P_t / P_{t-1} - 1
+    PRIMARY KEY (instrument_id, base_date)
+);
+
+-- 종목 월간 수익률
+CREATE TABLE IF NOT EXISTS mart.instrument_return_monthly (
+    instrument_id varchar(20)    NOT NULL,
+    month         date           NOT NULL,   -- 그 달 1일
+    ret           numeric(20,12) NOT NULL,   -- 월말 가격 / 전월말 가격 - 1
+    PRIMARY KEY (instrument_id, month)
+);
+
+-- 포트폴리오·벤치마크 일간 수익률
+CREATE TABLE IF NOT EXISTS mart.portfolio_return_daily (
+    portfolio_id varchar(30)    NOT NULL,    -- 포트폴리오 또는 벤치마크 ID
+    base_date    date           NOT NULL,
+    ret          numeric(20,12) NOT NULL,
+    PRIMARY KEY (portfolio_id, base_date)
+);
+
+-- 기간 성과지표
+CREATE TABLE IF NOT EXISTS mart.perf_summary (
+    portfolio_id      varchar(30) NOT NULL,
+    benchmark_id      varchar(30) NOT NULL,
+    from_date         date        NOT NULL,
+    to_date           date        NOT NULL,
+    n_days            integer     NOT NULL,
+    cum_return        numeric(20,12),
+    ann_return        numeric(20,12),
+    ann_volatility    numeric(20,12),
+    max_drawdown      numeric(20,12),
+    sharpe            numeric(20,12),
+    bm_cum_return     numeric(20,12),
+    excess_return     numeric(20,12),          -- 누적 초과수익 (포트폴리오 - 벤치마크)
+    tracking_error    numeric(20,12),          -- 연환산 추적오차
+    information_ratio numeric(20,12),
+    rf_annual         numeric(10,6) NOT NULL,  -- 샤프에 쓴 무위험수익률(연)
+    calculated_at     timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (portfolio_id, benchmark_id, from_date, to_date)
+);
