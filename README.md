@@ -24,11 +24,11 @@
 | 초과수익 | **+16.3%p** | |
 | 연환산 변동성 | 45.0% | |
 | 최대낙폭 (MDD) | −37.5% | |
-| 샤프지수 | 0.97 | |
+| 샤프지수 | 0.96 | |
 | 추적오차 | 9.7% | |
 | 정보비율 | **1.75** | |
 
-샤프지수 계산에는 분석 기간 평균 CD 91일물 금리 `2.8%`를 무위험수익률로 사용했습니다. <!-- TODO: ECOS 확인값으로 교체 -->
+샤프지수 계산에는 분석 기간(2025-12 ~ 2026-11) CD 91일물 금리 월평균 12개의 평균 `2.95%`를 무위험수익률로 사용했습니다(한국은행 ECOS 시장금리).
 
 ### 성과요인분해 (월간 Brinson-Fachler, 12개월 합계)
 
@@ -99,7 +99,7 @@ cp .env.example .env                     # DATA_GO_KR_KEY에 공공데이터포�
 python -m fpa.collect --check-names                      # seeds 코드·지수명 확인
 python -m fpa.collect --from 2025-11-01 --to 2026-11-30  # 첫 달 기준가를 위해 한 달 앞부터
 python -m fpa.pipeline --from 2025-12-01 --to 2026-11-30 \
-    --portfolio MODEL_OW_IT --benchmark K200_SECTOR_EW --rf 0.028
+    --portfolio MODEL_OW_IT --benchmark K200_SECTOR_EW --rf 0.029467
 python -m pytest -q                                      # 손 검산 예시 기반 테스트 7종
 ```
 
