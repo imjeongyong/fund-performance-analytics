@@ -113,3 +113,19 @@ CREATE TABLE IF NOT EXISTS mart.perf_summary (
     calculated_at     timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (portfolio_id, benchmark_id, from_date, to_date)
 );
+
+-- 월간 Brinson-Fachler 성과요인분해 (섹터 단위)
+CREATE TABLE IF NOT EXISTS mart.attribution_brinson (
+    portfolio_id  varchar(30)    NOT NULL,
+    benchmark_id  varchar(30)    NOT NULL,
+    month         date           NOT NULL,
+    sector        varchar(50)    NOT NULL,
+    wp            numeric(20,12) NOT NULL,  -- 포트폴리오 섹터 비중
+    wb            numeric(20,12) NOT NULL,  -- 벤치마크 섹터 비중
+    rp            numeric(20,12),           -- 포트폴리오 섹터 수익률 (비중 0이면 NULL)
+    rb            numeric(20,12) NOT NULL,  -- 벤치마크 섹터 수익률
+    allocation    numeric(20,12) NOT NULL,  -- (wp - wb)(rb - Rb)
+    selection     numeric(20,12) NOT NULL,  -- wb (rp - rb)
+    interaction   numeric(20,12) NOT NULL,  -- (wp - wb)(rp - rb)
+    PRIMARY KEY (portfolio_id, benchmark_id, month, sector)
+);
