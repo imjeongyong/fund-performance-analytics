@@ -1,0 +1,11 @@
+instrument_id,instrument_nm,instrument_type,source_key,sector
+139260,TIGER 200 IT,ETF,139260,정보기술
+139270,TIGER 200 금융,ETF,139270,금융
+227540,TIGER 200 헬스케어,ETF,227540,헬스케어
+139290,TIGER 200 경기소비재,ETF,139290,경기소비재
+227550,TIGER 200 산업재,ETF,227550,산업재
+IDX_K200_IT,코스피 200 정보기술,INDEX,코스피 200 정보기술,정보기술
+IDX_K200_FIN,코스피 200 금융,INDEX,코스피 200 금융,금융
+IDX_K200_HC,코스피 200 헬스케어,INDEX,코스피 200 헬스케어,헬스케어
+IDX_K200_CD,코스피 200 경기소비재,INDEX,코스피 200 경기소비재,경기소비재
+IDX_K200_IND,코스피 200 산업재,INDEX,코스피 200 산업재,산업재
