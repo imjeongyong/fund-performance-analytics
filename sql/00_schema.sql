@@ -129,3 +129,14 @@ CREATE TABLE IF NOT EXISTS mart.attribution_brinson (
     interaction   numeric(20,12) NOT NULL,  -- (wp - wb)(rp - rb)
     PRIMARY KEY (portfolio_id, benchmark_id, month, sector)
 );
+
+-- 정합성 검증 결과 이력
+CREATE TABLE IF NOT EXISTS dq.check_result (
+    check_id   bigserial   PRIMARY KEY,
+    run_at     timestamptz NOT NULL DEFAULT now(),
+    rule_nm    varchar(60) NOT NULL,
+    severity   varchar(10) NOT NULL CHECK (severity IN ('error', 'warn')),
+    target     varchar(100),
+    detail     text,
+    passed     boolean     NOT NULL
+);
